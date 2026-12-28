@@ -3,6 +3,7 @@ djangorestframework
 drf-spectacular
 django-cors-headers
 dj-database-url
+python-dotenv
 psycopg[binary]
 gunicorn
 whitenoise
