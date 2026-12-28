@@ -1,0 +1,10 @@
+__pycache__/
+.env
+node_modules/
+dist/
+backend/static/
+.venv/
+
+.env.*
+!.env.example
+*.py[cod]
