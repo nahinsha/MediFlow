@@ -1,3 +1,4 @@
+from config.calendar import sunday_zero_weekday
 from datetime import datetime,timedelta
 from django.db import transaction,IntegrityError
 from django.utils import timezone
@@ -13,7 +14,7 @@ STEP=timedelta(minutes=15)
 def windows(db,day):
     e=ScheduleException.objects.filter(doctor_branch=db,exception_date=day).first()
     if e: return [] if e.exception_type=='UNAVAILABLE' else [(e.start_time,e.end_time)]
-    return list(DoctorSchedule.objects.filter(doctor_branch=db,day_of_week=day.weekday(),is_active=True).values_list('start_time','end_time'))
+    return list(DoctorSchedule.objects.filter(doctor_branch=db,day_of_week=sunday_zero_weekday(day),is_active=True).values_list('start_time','end_time'))
 def slots(db,day,exclude=None):
     if not(db.is_active and db.branch.is_active and db.doctor.is_active): return []
     busy=list(Appointment.objects.filter(doctor=db.doctor,appointment_date=day,status__in=ACTIVE).exclude(pk=exclude).values_list('start_time','end_time'))

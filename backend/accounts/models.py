@@ -1,4 +1,4 @@
-from django.contrib.auth.models import AbstractUser,BaseUserManager
+﻿from django.contrib.auth.models import AbstractUser,BaseUserManager
 from django.db import models
 class UserManager(BaseUserManager):
     def create_user(self,email,password=None,**f):
@@ -15,5 +15,6 @@ class User(AbstractUser):
     branch=models.ForeignKey('organization.Branch',models.PROTECT,null=True,blank=True)
     created_at=models.DateTimeField(auto_now_add=True)
     updated_at=models.DateTimeField(auto_now=True)
-    USERNAME_FIELD='email'; REQUIRED_FIELDS=['name']; objects=UserManager()
+    USERNAME_FIELD='email'; REQUIRED_FIELDS=['name','role']; objects=UserManager()
     class Meta: constraints=[models.CheckConstraint(name='user_role',condition=models.Q(role__in=['PATIENT','RECEPTIONIST','DOCTOR','ADMIN']))]
+

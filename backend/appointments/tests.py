@@ -1,3 +1,4 @@
+from config.calendar import sunday_zero_weekday
 from datetime import timedelta,time
 from django.test import TestCase
 from django.utils import timezone
@@ -13,7 +14,7 @@ class Rules(TestCase):
         d=Doctor.objects.create(user=User.objects.create_user('d@t.test','pass12345',name='D',role='DOCTOR'),specialization='X')
         self.db=DoctorBranch.objects.create(doctor=d,branch=Branch.objects.create(name='A',address='a'))
         self.day=timezone.localdate()+timedelta(days=1)
-        DoctorSchedule.objects.create(doctor=d,doctor_branch=self.db,day_of_week=self.day.weekday(),start_time=time(9),end_time=time(10))
+        DoctorSchedule.objects.create(doctor=d,doctor_branch=self.db,day_of_week=sunday_zero_weekday(self.day),start_time=time(9),end_time=time(10))
     def book(self): return sv.book(self.u,self.p,self.db.pk,self.day,time(9))
     def test_no_double_booking(self):
         self.book()
@@ -25,3 +26,19 @@ class Rules(TestCase):
         self.assertEqual(a.status,'NEEDS_RESCHEDULE')
     def test_auth(self):
         c=APIClient(); self.assertEqual(c.get('/api/audit/').status_code,401); c.force_authenticate(self.u); self.assertEqual(c.get('/api/audit/').status_code,403)
+
+class WeekdayMappingTests(TestCase):
+    def test_sunday_is_zero(self):
+        from datetime import date
+        from config.calendar import sunday_zero_weekday
+        self.assertEqual(sunday_zero_weekday(date(2026, 12, 27)), 0)
+
+    def test_monday_is_one(self):
+        from datetime import date
+        from config.calendar import sunday_zero_weekday
+        self.assertEqual(sunday_zero_weekday(date(2026, 12, 28)), 1)
+
+    def test_saturday_is_six(self):
+        from datetime import date
+        from config.calendar import sunday_zero_weekday
+        self.assertEqual(sunday_zero_weekday(date(2027, 1, 2)), 6)

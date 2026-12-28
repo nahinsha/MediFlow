@@ -1,3 +1,4 @@
+from config.calendar import sunday_zero_weekday
 from django.db import transaction,IntegrityError
 from django.utils import timezone
 from django.utils.dateparse import parse_date,parse_time
@@ -101,7 +102,7 @@ def schedule_change(r,kind):
         with transaction.atomic():
             db=sv.lock_db(d['doctor_branch'].pk)
             if kind=='exception' and d['exception_type']=='SPECIAL_HOURS':
-                others=DoctorSchedule.objects.filter(doctor=db.doctor,is_active=True,day_of_week=d['exception_date'].weekday(),start_time__lt=d['end_time'],end_time__gt=d['start_time']).exclude(doctor_branch=db)
+                others=DoctorSchedule.objects.filter(doctor=db.doctor,is_active=True,day_of_week=sunday_zero_weekday(d['exception_date']),start_time__lt=d['end_time'],end_time__gt=d['start_time']).exclude(doctor_branch=db)
                 if others.exists(): raise ValidationError('Doctor is at another branch during these hours.')
             obj=s.save(**({'doctor':db.doctor} if kind=='weekly' else {}))
             log(r.user,'schedule.create',obj); sv.flag_affected(r.user,db)
