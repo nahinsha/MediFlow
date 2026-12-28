@@ -4,6 +4,14 @@ MediFlow is a full stack healthcare appointment and queue management application
 
 The project is implemented as a Django REST Framework backend with a PostgreSQL database and a React frontend built with Vite. It is scoped to patient management, appointments, doctor scheduling, and queue management.
 
+## Live Demo
+
+- **Live Application:** https://medi-flow-gray-theta.vercel.app/
+- **Backend API:** https://mediflow-040t.onrender.com/
+- **API Documentation (Swagger):** https://mediflow-040t.onrender.com/api/docs/
+
+> Note: The backend is hosted on Render's free tier and may take a short time to respond after a period of inactivity.
+
 ## Project Overview
 
 MediFlow supports a clinic workflow from appointment booking through consultation completion:
