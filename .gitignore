@@ -8,3 +8,8 @@ backend/static/
 .env.*
 !.env.example
 *.py[cod]
+
+*.pem
+*.key
+id_rsa
+id_ed25519
